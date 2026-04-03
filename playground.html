@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playground — Ambra Liu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F2F0EB;
+    --bg2: #E8E5DE;
+    --ink: #1C1C1E;
+    --ink2: #4A4A4C;
+    --ink3: #8A8A8C;
+    --accent: #3A5A8C;
+    --accent-light: #C8D8EE;
+    --warm: #C4946A;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Instrument Sans', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: url('homepage_img.png') center/cover fixed;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(242, 240, 235, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(28,28,30,0.08);
+  }
+  .nav-logo {
+    font-family: var(--serif); font-size: 19px; font-weight: 400;
+    letter-spacing: 0.08em; color: var(--ink); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink2); text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a.active { color: var(--accent); }
+
+  /* PAGE HEADER */
+  .page-header {
+    padding: 160px 48px 60px;
+  }
+  .section-label {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink3); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--ink3);
+  }
+  .section-title {
+    font-family: var(--serif); font-size: clamp(36px, 5vw, 56px);
+    font-weight: 300; line-height: 1.1; margin-bottom: 16px;
+  }
+  .section-desc {
+    font-size: 16px; color: var(--ink2); max-width: 520px; line-height: 1.75;
+  }
+
+  /* WORKS GRID */
+  .works-section { padding: 0 48px 100px; }
+  .works-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+  .work-card {
+    position: relative; overflow: hidden; cursor: pointer;
+    background: var(--bg2);
+    aspect-ratio: 4/3;
+  }
+  .work-card-inner {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 32px;
+  }
+  .work-visual {
+    position: absolute; inset: 0;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .work-card:hover .work-visual { transform: scale(1.04); }
+  .work-num {
+    font-size: 11px; letter-spacing: 0.15em; color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+  }
+  .work-title {
+    font-family: var(--serif); font-size: 26px; font-weight: 300;
+    color: #fff; line-height: 1.2; margin-bottom: 8px;
+  }
+  .work-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .work-tag {
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 3px 10px; border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px; color: rgba(255,255,255,0.7);
+  }
+
+  /* Work backgrounds */
+  .w6 { background: linear-gradient(135deg, #3D1A78 0%, #6A3D9A 100%); }
+  .w7 { background: linear-gradient(135deg, #1A2744 0%, #2A4070 100%); }
+  .w8 { background: linear-gradient(135deg, #3D2B1F 0%, #C4946A55 100%); }
+
+  /* Decorative elements */
+  .w-deco { position: absolute; inset: 0; overflow: hidden; }
+  .w6 .w-deco::before {
+    content: ''; position: absolute; top: 50%; left: 55%; transform: translate(-50%,-50%);
+    width: 180px; height: 180px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 0 0 40px rgba(255,255,255,0.03), 0 0 0 80px rgba(255,255,255,0.02);
+  }
+
+  /* FOOTER */
+  footer {
+    background: #111; padding: 24px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; color: #4A4A4C; letter-spacing: 0.08em;
+  }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .page-header { padding: 120px 24px 48px; }
+    .works-section { padding: 0 24px 80px; }
+    .works-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Ambra Liu</a>
+  <div class="nav-links">
+    <a href="index.html#about">About</a>
+    <a href="index.html#works">Works</a>
+    <a href="playground.html" class="active">Playground</a>
+    <a href="index.html#experience">Experience</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header fade-in">
+  <div class="section-label">Playground</div>
+  <h1 class="section-title">Experimental &<br>Creative Projects</h1>
+  <p class="section-desc">A collection of exploratory works spanning human-robot interaction, generative systems, and industrial design.</p>
+</div>
+
+<!-- PROJECTS GRID -->
+<div class="works-section">
+  <div class="works-grid">
+
+    <!-- CureMonster -->
+    <div class="work-card fade-in">
+      <div class="work-visual w6">
+        <div class="w-deco"></div>
+      </div>
+      <div class="work-card-inner">
+        <p class="work-num">01 · 2022</p>
+        <h3 class="work-title">CureMonster</h3>
+        <div class="work-tags">
+          <span class="work-tag">Human-Robot Interaction</span>
+          <span class="work-tag">Arduino</span>
+          <span class="work-tag">Industrial Design</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Generative Art Projects -->
+    <div class="work-card fade-in">
+      <div class="work-visual w7">
+        <div class="w-deco"></div>
+      </div>
+      <div class="work-card-inner">
+        <p class="work-num">02 · 2022–23</p>
+        <h3 class="work-title">Generative Art Projects</h3>
+        <div class="work-tags">
+          <span class="work-tag">p5.js</span>
+          <span class="work-tag">Digital Art</span>
+          <span class="work-tag">Creative Coding</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metro Protect -->
+    <div class="work-card fade-in">
+      <div class="work-visual w8">
+        <div class="w-deco"></div>
+      </div>
+      <div class="work-card-inner">
+        <p class="work-num">03 · 2022</p>
+        <h3 class="work-title">Metro Protect</h3>
+        <div class="work-tags">
+          <span class="work-tag">Industrial Design</span>
+          <span class="work-tag">Fabrication</span>
+          <span class="work-tag">Sustainability</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 Ambra Liu</span>
+  <span>Creative Technologist · Designer · Researcher</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 0.1 + 's';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
